@@ -9,6 +9,8 @@
 <body>
   <div class="kaleidoscope"></div>
   <canvas id="ocean"></canvas>
+  <canvas id="shaderFlow"></canvas>
+  <div id="snowStage"></div>
   <div id="bgFadeOverlay"></div>
   <div id="styleFadeOverlay"></div>
   <div id="settingsBtn">⚙</div>
@@ -142,9 +144,39 @@
           <div class="toggle-knob"></div>
         </div>
       </div>
+      <button type="button" id="bgHeavyNextBtn" class="mod-row bg-nav-row" aria-label="Background berat">
+        <span class="mod-label">Background Berat</span>
+        <span class="bg-nav-arrow">›</span>
+      </button>
+    </div>
+  </div>
+  <!-- HEAVY BACKGROUND MENU -->
+  <div id="heavyBgMenu" class="glass-box">
+    <div class="secret-close" id="closeHeavyBg">✖</div>
+    <div class="question-box">Background Berat</div>
+    <div id="legacyHeavyBgLock" class="legacy-bg-lock" hidden>
+      Background ga bisa diganti di Legacy mode
+    </div>
+    <div class="bg-options">
+      <button type="button" id="bgHeavyBackBtn" class="mod-row bg-nav-row" aria-label="Kembali">
+        <span class="bg-nav-arrow">‹</span>
+        <span class="mod-label">Kembali</span>
+      </button>
       <div class="mod-row">
         <span class="mod-label">Tidal Wave <span class="default-label">(Berat)</span></span>
         <div id="tidesToggle" class="toggle-switch">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+      <div class="mod-row">
+        <span class="mod-label">Shader Flow <span class="default-label">(Berat)</span></span>
+        <div id="shaderFlowToggle" class="toggle-switch">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+      <div class="mod-row">
+        <span class="mod-label">First Snow <span class="default-label">(Berat)</span></span>
+        <div id="snowToggle" class="toggle-switch">
           <div class="toggle-knob"></div>
         </div>
       </div>
@@ -182,8 +214,10 @@
   </div>
   <!-- END SCREEN POPUP -->
   <div id="endMenu" class="glass-box">
-    <div class="question-box">idk</div>
     <div class="end-screen">
+      <div id="endAntiCheatBlock" class="end-anticheat-block" hidden>
+        <div class="end-anticheat-note" id="endAntiCheatNote">Player pernah terdeteksi Anti Cheat</div>
+      </div>
       <div class="end-subtitle" id="endSubtitle">nilai</div>
       <div class="end-score-row">
         <span class="end-score" id="endScore">0</span>
@@ -205,8 +239,8 @@
         Anda terdeteksi keluar dari Website ini. Anti cheat ini berfungsi untuk mencegah orang orang yang mencari jawaban di internet, jika anda tidak sengaja / hp atau laptop anda mati beri device kalian ke guru kalian.
       </div>
       <div class="anti-cheat-count">Peringatan ke : <span id="antiCheatCount">0</span></div>
+      <button type="button" id="antiCheatHideBtn" class="anti-cheat-hide-btn">Hide</button>
     </div>
-  </div>
   </div>
 
   <div class="wrapper page-fade">
@@ -224,6 +258,7 @@
   </div>
   <div class="credit">
     made by Darrel <span class="heart">&lt;3</span>
+    <div id="antiCheatBadge" class="anti-cheat-badge" hidden>Anti Cheat Detected</div>
   </div>
 
   <!-- NOW PLAYING WIDGET (iOS style) -->
